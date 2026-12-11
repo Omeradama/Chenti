@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chenti Ceramics · כלי קרמיקה בעבודת יד</title>
+<meta name="description" content="סטודיו Chenti — סדנאות קרמיקה וכלים בעבודת יד. אובניים, בנייה ביד, קורסים ואירועים." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Assistant:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --white:#ffffff;
+    --paper:#f8f5ef;
+    --paper-2:#efe9df;
+    --brown:#4a2f1c;
+    --brown-soft:#6f4e34;
+    --ink:#42301f;
+    --muted:#917f6d;
+    --green:#46715a;
+    --green-deep:#2f4f3c;
+    --green-soft:#eef1ea;
+    --coral:#c97b5e;
+    --coral-soft:#f5e8e1;
+    --teal:#3f9690;
+    --teal-soft:#e6f0ee;
+    --ochre:#cf9a3f;
+    --ochre-soft:#f6ecd6;
+    --sand:#e9c893;
+    --amber:#8d5005;
+    --amber-deep:#6b3d04;
+    --amber-mid:#a86812;
+    --amber-soft:rgba(141,80,5,.78);
+    --mint-band:rgba(205,233,220,.69);
+    --line:rgba(74,47,28,.14);
+    --line-soft:rgba(74,47,28,.08);
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:'Assistant',sans-serif;
+    font-size:1.05rem;
+    color:var(--ink);
+    background:var(--paper);
+    font-weight:400;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Frank Ruhl Libre',serif;color:var(--brown);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  section{padding:clamp(64px,11vw,150px) 0;position:relative;overflow:hidden}
+  .wrap{width:min(var(--maxw),90%);margin-inline:auto;position:relative;z-index:2}
+  /* scattered background motifs */
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .deco{position:absolute;z-index:0;pointer-events:none;opacity:.14}
+  .deco.spin{animation:spin 46s linear infinite}
+  .deco.spin.rev{animation-direction:reverse}
+  .deco.spin.fast{animation-duration:30s}
+  .hero-spiral{display:block;margin:0 auto 20px;width:54px;height:54px;color:var(--sand);opacity:.95;animation:spin 26s linear infinite}
+  .eyebrow{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:20px}
+  .section-title{font-size:clamp(1.95rem,4vw,3.1rem);font-weight:400;margin-bottom:22px}
+  .lead{font-size:clamp(1.08rem,1.4vw,1.22rem);color:var(--muted);max-width:58ch;font-weight:300}
+  .center{text-align:center;margin-inline:auto}
+  .icon{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+
+  /* placeholders */
+  .media{position:relative;background:var(--paper-2);overflow:hidden}
+  .media::before{
+    content:attr(data-label);
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:18px;color:var(--muted);font-weight:400;font-size:.84rem;letter-spacing:.04em;opacity:.7;
+  }
+  .media img{position:relative;width:100%;height:100%;object-fit:cover}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 30px;font-weight:500;font-size:.98rem;letter-spacing:.03em;cursor:pointer;border:1px solid transparent;border-radius:2px;transition:.3s ease;font-family:inherit}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-deep)}
+  .btn-ghost{background:transparent;border-color:var(--brown);color:var(--brown)}
+  .btn-ghost:hover{background:var(--brown);color:var(--paper)}
+  .btn-light{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-light:hover{background:#fff;color:var(--brown);border-color:#fff}
+  .link-arrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:500;font-size:.98rem;letter-spacing:.03em;transition:.25s}
+  .link-arrow:hover{gap:14px;color:var(--green-deep)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{width:48px;height:48px;border-radius:6px;background:var(--sand);overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center}
+  .brand .logo img{width:100%;height:100%;object-fit:cover}
+  .brand .wm{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.5rem;color:var(--brown);letter-spacing:.02em}
+  .brand .wm small{display:block;font-family:'Assistant',sans-serif;font-size:.65rem;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;font-weight:500;margin-top:-2px}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{color:var(--ink);font-size:1rem;font-weight:500;position:relative;padding:4px 0;letter-spacing:.01em;transition:.25s}
+  .nav-links a:hover{color:var(--green)}
+  .nav-links a::after{content:"";position:absolute;bottom:-3px;inset-inline:0;height:1px;background:var(--green);transform:scaleX(0);transform-origin:center;transition:.3s}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-actions{display:flex;align-items:center;gap:18px}
+  .lang{background:none;border:none;font-family:inherit;font-size:.88rem;font-weight:600;letter-spacing:.12em;color:var(--brown);cursor:pointer;padding:4px}
+  .lang:hover{color:var(--green)}
+  .cart-btn{position:relative;background:none;border:none;cursor:pointer;color:var(--brown);display:flex;align-items:center;padding:2px}
+  .cart-btn:hover{color:var(--green)}
+  .cart-btn .icon{width:23px;height:23px;stroke-width:1.4}
+  .cart-count{position:absolute;top:-7px;inset-inline-start:-9px;background:var(--green);color:#fff;font-size:.72rem;font-weight:600;min-width:17px;height:17px;padding:0 4px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Assistant',sans-serif}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+  .hamburger span{width:24px;height:1.5px;background:var(--brown);transition:.3s}
+
+  /* hero */
+  .hero{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(165deg,rgba(205, 139, 24, 0.618) 0%,rgba(106, 68, 39, 0.679) 42%,rgba(30, 48, 37, 0.655) 100%),url(images/hero.jpg) center/cover no-repeat;overflow:hidden;padding:0}
+  .hero-inner{position:relative;z-index:3;max-width:800px;padding:clamp(90px,13vw,150px) 5%}
+  .hero-tag{display:block;font-size:.84rem;letter-spacing:.34em;text-transform:uppercase;color:var(--sand);margin-bottom:26px;font-weight:600}
+  .hero h1{color:#fff;font-size:clamp(2.75rem,6.5vw,5.15rem);font-weight:400;letter-spacing:0;line-height:1.12}
+  .hero h1 em{font-style:normal;color:var(--sand)}
+  .hero p{font-size:clamp(1.12rem,1.6vw,1.38rem);max-width:46ch;margin:24px auto 40px;color:rgba(255,255,255,.82);font-weight:300}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .hero .btn-primary{background:var(--sand);color:var(--brown);border-color:var(--sand)}
+  .hero .btn-primary:hover{background:var(--ochre);border-color:var(--ochre);color:#fff}
+  .hero .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+  .hero .btn-ghost:hover{background:#fff;color:var(--brown);border-color:#fff}
+  /* botanical decorations */
+  .botanical{position:absolute;z-index:1;color:var(--green);pointer-events:none;width:clamp(180px,27vw,380px)}
+  .bot-tr{top:-60px;right:-40px;transform:rotate(178deg);opacity:.88}
+  .bot-bl{bottom:-66px;left:-46px;opacity:.92}
+  .bot-tl{top:24px;left:18px;width:clamp(95px,12vw,165px);transform:rotate(-22deg);opacity:.72}
+  .bot-br{bottom:30px;right:24px;width:clamp(80px,9vw,130px);transform:rotate(150deg);opacity:.64}
+  /* leaf-flourish divider */
+  .leaf-divider{display:flex;justify-content:center;align-items:center;margin-bottom:8px}
+  .leaf-divider svg{width:clamp(150px,26vw,220px);height:40px}
+  @media(max-width:680px){
+    .bot-tl,.bot-br{display:none}
+    .botanical{opacity:.4!important}
+  }
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,90px);align-items:center}
+  .split.reverse{direction:ltr}
+  .split.reverse>*{direction:rtl}
+  .split .media{aspect-ratio:4/5}
+  .split p+p{margin-top:16px}
+  .split .body p{color:var(--brown-soft);font-weight:300}
+  .split .body .lead{color:var(--ink)}
+
+  /* experience */
+  .ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border-top:1px solid var(--line)}
+  .ex-item{padding:42px 30px 36px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);transition:.3s}
+  .ex-item:first-child{border-inline-start:none}
+  .ex-item:hover{background:var(--paper)}
+  .ex-item .ico{color:var(--green);margin-bottom:24px}
+  .ex-item:nth-child(1) .ico{color:var(--green)}
+  .ex-item:nth-child(2) .ico{color:var(--teal)}
+  .ex-item:nth-child(3) .ico{color:var(--coral)}
+  .ex-item:nth-child(4) .ico{color:var(--ochre)}
+  .ex-item .ico .icon{width:30px;height:30px}
+  .ex-item h3{font-size:1.36rem;font-weight:500;margin-bottom:12px}
+  .ex-item p{color:var(--muted);font-size:1.02rem;font-weight:300}
+
+  /* dates */
+  .dates-band{background:var(--paper-2)}
+  .date-list{max-width:820px;margin:54px auto 0}
+  .date-row{display:flex;align-items:center;gap:26px;padding:26px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .date-row:first-child{border-top:1px solid var(--line)}
+  .date-chip{flex:none;text-align:center;min-width:62px}
+  .date-chip b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:2.15rem;font-weight:400;color:var(--brown);line-height:1}
+  .date-chip span{font-size:.84rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:600}
+  .date-info{flex:1;min-width:200px}
+  .date-info h3{font-size:1.28rem;font-weight:500;margin-bottom:4px}
+  .date-info p{color:var(--muted);font-size:.98rem;font-weight:300}
+
+  /* gallery */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:260px;gap:18px;margin-top:54px}
+  .gallery-grid .tall{grid-row:span 2}
+  .gallery-grid .media{transition:.5s}
+  .gallery-grid .media img{transition:.6s ease}
+  .gallery-grid .media:hover img{transform:scale(1.05)}
+
+  /* testimonials */
+  .testi-band{background:var(--mint-band);color:var(--amber)}
+  .testi-band .eyebrow{color:var(--amber-deep)}
+  .testi-band .section-title{color:var(--amber);font-weight:600}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px}
+  .testi{padding:0}
+  .testi .quote{font-family:'Frank Ruhl Libre',serif;font-size:2.6rem;line-height:0;color:var(--amber-mid);display:block;height:.6em}
+  .testi p{color:var(--amber);font-size:1.12rem;font-weight:600;font-style:italic;margin-top:18px}
+  .testi .who{margin-top:22px;font-weight:600;color:var(--amber-deep);font-size:.96rem;letter-spacing:.04em;font-style:normal}
+
+  /* shop */
+  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:56px}
+  .product{display:flex;flex-direction:column;transition:.3s}
+  .product .media{aspect-ratio:1;margin-bottom:20px}
+  .product h3{font-size:1.26rem;font-weight:500;margin-bottom:5px}
+  .product .desc{color:var(--muted);font-size:.96rem;font-weight:300;flex:1}
+  .product-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  .price{font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:1.38rem;color:var(--brown)}
+  .add-btn{background:none;border:none;font-family:inherit;font-size:.96rem;font-weight:600;letter-spacing:.04em;color:var(--green);cursor:pointer;display:flex;align-items:center;gap:7px;transition:.25s}
+  .add-btn:hover{color:var(--green-deep);gap:11px}
+  .shop-note{text-align:center;color:var(--muted);margin-top:46px;font-size:.94rem;font-weight:300}
+
+  /* contact */
+  .contact-band{background:var(--paper)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:54px;align-items:stretch;margin-top:54px}
+  .contact-info{display:flex;flex-direction:column;gap:30px}
+  .info-row{display:flex;gap:18px;align-items:flex-start}
+  .info-row .ico{color:var(--green);flex:none;margin-top:3px}
+  .info-row h3{font-size:1.08rem;font-weight:600;font-family:'Assistant',sans-serif;color:var(--brown);margin-bottom:3px;letter-spacing:.02em}
+  .info-row p,.info-row a{color:var(--muted);font-size:1.02rem;font-weight:300}
+  .info-row a:hover{color:var(--green)}
+  .socials{display:flex;gap:14px;margin-top:6px}
+  .socials a{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;color:var(--brown);display:flex;align-items:center;justify-content:center;transition:.3s}
+  .socials a:hover{background:var(--green);border-color:var(--green);color:#fff}
+  .socials .icon{width:18px;height:18px}
+  .contact-map{min-height:380px;border:1px solid var(--line)}
+
+  /* footer */
+  footer{background:var(--brown);color:rgba(255,255,255,.7);padding:64px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap;align-items:flex-start;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.13)}
+  .foot-brand .wm{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.65rem;color:var(--paper);letter-spacing:.02em}
+  .foot-brand p{font-size:.92rem;color:rgba(255,255,255,.55);margin-top:8px;max-width:34ch;font-weight:300}
+  .foot-links{display:flex;gap:28px;flex-wrap:wrap}
+  .foot-links a{font-size:.98rem;font-weight:400}
+  .foot-links a:hover{color:var(--sand)}
+  .foot-bottom{text-align:center;margin-top:26px;font-size:.86rem;color:rgba(255,255,255,.45);letter-spacing:.04em}
+
+  /* cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(40,30,20,.4);z-index:90;opacity:0;visibility:hidden;transition:.3s}
+  .overlay.open{opacity:1;visibility:visible}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(410px,90%);background:var(--white);z-index:100;transform:translateX(100%);transition:.35s ease;display:flex;flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:26px 28px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-size:1.38rem;font-weight:500}
+  .drawer-close{background:none;border:none;cursor:pointer;color:var(--brown);padding:4px;display:flex}
+  .drawer-body{flex:1;overflow-y:auto;padding:14px 28px}
+  .cart-empty{text-align:center;color:var(--muted);margin-top:60px;font-weight:300}
+  .cart-empty .icon{width:34px;height:34px;margin:0 auto 16px;color:var(--line);stroke:var(--muted);opacity:.5}
+  .cart-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .cart-item .thumb{width:62px;height:62px;background:var(--paper-2);flex:none}
+  .cart-item .ci-info{flex:1}
+  .cart-item h4{font-size:1.06rem;font-weight:500;color:var(--brown);font-family:'Assistant',sans-serif}
+  .cart-item .ci-price{color:var(--muted);font-size:.94rem;font-weight:300}
+  .qty{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .qty button{width:24px;height:24px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--brown);font-size:1rem;display:flex;align-items:center;justify-content:center}
+  .qty span{font-size:.98rem;min-width:14px;text-align:center}
+  .ci-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.86rem;font-family:inherit;align-self:flex-start;padding-top:2px}
+  .ci-remove:hover{color:var(--green)}
+  .drawer-foot{padding:24px 28px;border-top:1px solid var(--line)}
+  .cart-total{display:flex;justify-content:space-between;font-size:1.12rem;color:var(--brown);margin-bottom:18px;font-weight:500}
+  .cart-total .serif{font-size:1.38rem;font-weight:400}
+  .drawer-foot .btn{width:100%;justify-content:center}
+  .wa-hint{text-align:center;font-size:.84rem;color:var(--muted);margin-top:12px;font-weight:300}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:940px){
+    .ex-grid{grid-template-columns:repeat(2,1fr)}
+    .ex-item:nth-child(2){border-inline-start:none}
+    .gallery-grid,.testi-grid,.shop-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:680px){
+    .nav-links{position:fixed;top:84px;inset-inline-start:0;width:100%;background:var(--white);flex-direction:column;gap:0;padding:0 7%;max-height:0;overflow:hidden;transition:.4s;border-bottom:1px solid var(--line)}
+    .nav-links.open{max-height:440px;padding:10px 7% 24px}
+    .nav-links a{width:100%;padding:15px 0;border-bottom:1px solid var(--line-soft)}
+    .hamburger{display:flex}
+    .split{grid-template-columns:1fr}
+    .split.reverse .media{order:-1}
+    .ex-grid,.gallery-grid,.testi-grid,.shop-grid{grid-template-columns:1fr}
+    .ex-item{border-inline-start:none!important;padding:34px 6px}
+    .gallery-grid{grid-auto-rows:300px}
+    .gallery-grid .tall{grid-row:span 1}
+  }
+</style>
+</head>
+<body>
+
+<!-- icons defined inline per use -->
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap nav">
+    <a href="#hero" class="brand">
+      <span class="logo media" data-label=""><img src="images/logo.png" alt="Chenti Ceramics" onerror="this.style.display='none'"></span>
+      <span class="wm">Chenti<small>Ceramics</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">הסטודיו</a>
+      <a href="#chen">חן</a>
+      <a href="#experience">הסדנאות</a>
+      <a href="#dates">מועדים</a>
+      <a href="#gallery">גלריה</a>
+      <a href="#shop">חנות</a>
+      <a href="#contact">צרו קשר</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" onclick="alert('גרסה באנגלית — בשלב הבא\nEnglish version coming next')">EN</button>
+      <button class="cart-btn" onclick="openCart()" aria-label="עגלת קניות">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="תפריט"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- botanical symbol definitions (fine, hand-painted, multi-color) -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="branch" viewBox="0 0 180 360">
+    <path d="M90 358 C 80 302 106 270 90 216 C 78 174 108 138 88 92 C 80 70 90 44 92 14" fill="none" stroke="#7d9483" stroke-width="0.9" stroke-linecap="round"/>
+    <g stroke-width="0.8" stroke-linejoin="round">
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(90 322) rotate(42)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#3f9690" fill="rgba(63,150,144,.14)" transform="translate(89 290) rotate(-46)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(95 256) rotate(44)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#c97b5e" fill="rgba(201,123,94,.14)" transform="translate(86 224) rotate(-42)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(96 192) rotate(46)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#cf9a3f" fill="rgba(207,154,63,.16)" transform="translate(84 160) rotate(-46)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(94 128) rotate(42)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#3f9690" fill="rgba(63,150,144,.14)" transform="translate(86 96) rotate(-40)"/>
+      <path d="M0 0 C 4.5 -6 4.5 -16 0 -22 C -4.5 -16 -4.5 -6 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(92 64) rotate(28)"/>
+    </g>
+    <g stroke="none"><circle cx="104" cy="306" r="2.3" fill="#c97b5e"/><circle cx="80" cy="242" r="2.1" fill="#cf9a3f"/><circle cx="104" cy="178" r="2" fill="#3f9690"/><circle cx="82" cy="112" r="2" fill="#c97b5e"/></g>
+  </symbol>
+  <symbol id="sprig" viewBox="0 0 110 220">
+    <path d="M55 218 C 48 182 62 152 54 112 C 48 86 60 60 56 30" fill="none" stroke="#7d9483" stroke-width="0.85" stroke-linecap="round"/>
+    <g stroke-width="0.75" stroke-linejoin="round">
+      <path d="M0 0 C 4 -5.5 4 -15 0 -20 C -4 -15 -4 -5.5 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(55 186) rotate(40)"/>
+      <path d="M0 0 C 4 -5.5 4 -15 0 -20 C -4 -15 -4 -5.5 0 0 Z" stroke="#c97b5e" fill="rgba(201,123,94,.14)" transform="translate(53 156) rotate(-42)"/>
+      <path d="M0 0 C 4 -5.5 4 -15 0 -20 C -4 -15 -4 -5.5 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(58 124) rotate(40)"/>
+      <path d="M0 0 C 4 -5.5 4 -15 0 -20 C -4 -15 -4 -5.5 0 0 Z" stroke="#3f9690" fill="rgba(63,150,144,.14)" transform="translate(52 92) rotate(-38)"/>
+      <path d="M0 0 C 4 -5.5 4 -15 0 -20 C -4 -15 -4 -5.5 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.15)" transform="translate(56 62) rotate(24)"/>
+    </g>
+    <g stroke="none"><circle cx="62" cy="200" r="1.9" fill="#cf9a3f"/><circle cx="56" cy="36" r="1.8" fill="#c97b5e"/></g>
+  </symbol>
+  <symbol id="leafline" viewBox="0 0 240 44">
+    <line x1="14" y1="22" x2="98" y2="22" stroke="#d3c3ae" stroke-width="1"/>
+    <line x1="142" y1="22" x2="226" y2="22" stroke="#d3c3ae" stroke-width="1"/>
+    <g stroke-width="0.8" stroke-linejoin="round">
+      <path d="M0 0 C 4 -5.5 4 -15 0 -21 C -4 -15 -4 -5.5 0 0 Z" stroke="#3f9690" fill="rgba(63,150,144,.16)" transform="translate(120 24) rotate(-46)"/>
+      <path d="M0 0 C 4 -5.5 4 -15 0 -21 C -4 -15 -4 -5.5 0 0 Z" stroke="#46715a" fill="rgba(70,113,90,.18)" transform="translate(120 26) rotate(0)"/>
+      <path d="M0 0 C 4 -5.5 4 -15 0 -21 C -4 -15 -4 -5.5 0 0 Z" stroke="#c97b5e" fill="rgba(201,123,94,.16)" transform="translate(120 24) rotate(46)"/>
+    </g>
+    <circle cx="120" cy="6" r="2" fill="#cf9a3f" stroke="none"/>
+  </symbol>
+  <symbol id="leafSingle" viewBox="0 0 44 44">
+    <path d="M22 5 C 9 13 9 32 22 41 C 35 32 35 13 22 5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M22 9 L22 38 M22 18 L14.5 16 M22 18 L29.5 16 M22 26 L13.5 25 M22 26 L30.5 25" fill="none" stroke="currentColor" stroke-width="1.1"/>
+  </symbol>
+  <symbol id="potSmall" viewBox="0 0 44 48">
+    <path d="M15 7 L29 7 M17 7 L17 13 C 10 18 9 30 15 39 C 18 44 26 44 29 39 C 35 30 34 18 27 13 L27 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="dots" viewBox="0 0 40 40">
+    <g fill="currentColor"><circle cx="11" cy="13" r="2.4"/><circle cx="24" cy="9" r="1.9"/><circle cx="19" cy="22" r="2.7"/><circle cx="30" cy="19" r="1.7"/><circle cx="14" cy="30" r="2"/><circle cx="28" cy="30" r="2.2"/></g>
+  </symbol>
+</svg>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <svg class="botanical bot-bl" viewBox="0 0 180 360" aria-hidden="true"><use href="#branch"/></svg>
+  <svg class="botanical bot-tr" viewBox="0 0 180 360" aria-hidden="true"><use href="#branch"/></svg>
+  <svg class="botanical bot-tl" viewBox="0 0 110 220" aria-hidden="true"><use href="#sprig"/></svg>
+  <svg class="botanical bot-br" viewBox="0 0 110 220" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="wrap hero-inner">
+    <svg class="hero-spiral" viewBox="0 0 100 100" aria-hidden="true"><path class="spiral-path" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span class="hero-tag">כלי קרמיקה בעבודת יד</span>
+    <h1>אמנות שנוצרת <em>מן האדמה</em></h1>
+    <p>סטודיו Chenti — מרחב שקט ויצירתי לסדנאות אובניים ובנייה ביד, וכלים ייחודיים בעבודת יד.</p>
+    <div class="hero-cta">
+      <a href="#dates" class="btn btn-primary">להרשמה לסדנה</a>
+      <a href="#shop" class="btn btn-ghost">לחנות</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT STUDIO ===== -->
+<section id="about" style="background:var(--ochre-soft)">
+  <div class="wrap split reverse">
+    <div class="body reveal">
+      <div class="eyebrow">אודות הסטודיו</div>
+      <h2 class="section-title">מקום שבו החומר פוגש שקט</h2>
+      <p class="lead">[טקסט לדוגמה — יוחלף בתוכן שלך] סטודיו Chenti הוא מרחב אינטימי שנפתח מתוך אהבה לקרמיקה ולעבודת היד. כאן מוזמנים להאט, לגעת בחומר וליצור בקצב אישי.</p>
+      <p>[טקסט לדוגמה] אנו מאמינים שיצירה בחומר היא חוויה מרגיעה ומעצימה — ללא צורך בניסיון קודם. הסדנאות קטנות ואישיות, כדי שכל משתתף יקבל ליווי צמוד.</p>
+      <a href="#experience" class="link-arrow" style="margin-top:28px">על הסדנאות&nbsp;←</a>
+    </div>
+    <div class="media reveal" data-label="תמונת אווירה מהסטודיו · images/studio.jpg">
+      <img src="images/studio.jpg" alt="הסטודיו" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT CHEN ===== -->
+<section id="chen" style="background:var(--coral-soft)">
+  <div class="wrap split">
+    <div class="media reveal" data-label="תמונה של חן · images/chen.jpg">
+      <img src="images/chen.jpg" alt="חן" onerror="this.style.display='none'">
+    </div>
+    <div class="body reveal">
+      <div class="eyebrow" style="color:var(--coral)">נעים להכיר</div>
+      <h2 class="section-title">אני חן</h2>
+      <p class="lead">[טקסט לדוגמה — יוחלף בסיפור שלך] קרמיקאית ומורה לקרמיקה. מאחורי כל כלי שיוצא מהסטודיו עומדת אהבה אמיתית לחומר ולתהליך.</p>
+      <p>[טקסט לדוגמה] בסדנאות שלי אני אוהבת ליצור אווירה פתוחה ונטולת לחץ, שבה מותר להתנסות, לטעות ולהתאהב מחדש בעשייה בידיים.</p>
+      <a href="#contact" class="link-arrow" style="margin-top:28px">דברו איתי&nbsp;←</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" style="background:#f3f7f5">
+  <div class="wrap">
+    <div class="center" style="max-width:600px">
+      <div class="leaf-divider"><svg viewBox="0 0 240 44" aria-hidden="true"><use href="#leafline"/></svg></div>
+      <div class="eyebrow" style="color:var(--teal)">מה קורה בסדנה</div>
+      <h2 class="section-title">בוחרים את החוויה</h2>
+      <p class="lead center">מפגש בודד להתנסות, קורס מעמיק, אירוע פרטי או מתנה מיוחדת — לכל אחד הקצב שלו.</p>
+    </div>
+    <div class="ex-grid">
+      <div class="ex-item reveal">
+        <div class="ico"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>סדנה חד־פעמית</h3>
+        <p>מפגש התנסות באובניים או בבנייה ביד — טעימה ראשונה מהחומר.</p>
+      </div>
+      <div class="ex-item reveal">
+        <div class="ico"><svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></div>
+        <h3>קורס מתמשך</h3>
+        <p>סדרת מפגשים שבועיים לפיתוח טכניקה וסגנון אישי לאורך זמן.</p>
+      </div>
+      <div class="ex-item reveal">
+        <div class="ico"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="17" cy="9.5" r="2.2"/><path d="M20.5 18.5c0-2.3-1.5-4-3.7-4.4"/></svg></div>
+        <h3>אירועים וקבוצות</h3>
+        <p>ימי הולדת, גיבושי צוות ומסיבות — חוויה יצירתית ומגבשת.</p>
+      </div>
+      <div class="ex-item reveal">
+        <div class="ico"><svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13.5h17M12 9v11M12 9c-1.4-3.3-6-2.4-4.4 0M12 9c1.4-3.3 6-2.4 4.4 0"/></svg></div>
+        <h3>שובר מתנה</h3>
+        <p>מתנה שנשארת — שובר לסדנת קרמיקה, לכל אירוע ולכל גיל.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DATES ===== -->
+<section id="dates" class="dates-band">
+  <div class="wrap">
+    <div class="center" style="max-width:600px">
+      <div class="leaf-divider"><svg viewBox="0 0 240 44" aria-hidden="true"><use href="#leafline"/></svg></div>
+      <div class="eyebrow" style="color:var(--ochre)">מועדים קרובים</div>
+      <h2 class="section-title">הצטרפו לסדנה הבאה</h2>
+      <p class="lead center">המקומות מוגבלים. ההרשמה בוואטסאפ או בטלפון — נשמח לשמור לכם מקום.</p>
+    </div>
+    <div class="date-list">
+      <div class="date-row reveal">
+        <div class="date-chip"><b>12</b><span>יולי</span></div>
+        <div class="date-info"><h3>סדנת אובניים למתחילים</h3><p>יום שלישי · 18:00–20:30 · [מחיר לדוגמה]</p></div>
+        <a class="btn btn-ghost" href="https://wa.me/972500000000?text=היי!%20אשמח%20להירשם%20לסדנת%20אובניים%20ב-12.7" target="_blank">להרשמה</a>
+      </div>
+      <div class="date-row reveal">
+        <div class="date-chip"><b>19</b><span>יולי</span></div>
+        <div class="date-info"><h3>בנייה ביד — סדנת ערב</h3><p>יום שלישי · 18:00–20:30 · [מחיר לדוגמה]</p></div>
+        <a class="btn btn-ghost" href="https://wa.me/972500000000?text=היי!%20אשמח%20להירשם%20לסדנת%20בנייה%20ביד%20ב-19.7" target="_blank">להרשמה</a>
+      </div>
+      <div class="date-row reveal">
+        <div class="date-chip"><b>03</b><span>אוגוסט</span></div>
+        <div class="date-info"><h3>קורס קרמיקה — מחזור חדש (6 מפגשים)</h3><p>ימי ראשון · 19:00–21:30 · [מחיר לדוגמה]</p></div>
+        <a class="btn btn-ghost" href="https://wa.me/972500000000?text=היי!%20אשמח%20לפרטים%20על%20הקורס%20שמתחיל%20ב-3.8" target="_blank">להרשמה</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="center" style="max-width:600px">
+      <div class="leaf-divider"><svg viewBox="0 0 240 44" aria-hidden="true"><use href="#leafline"/></svg></div>
+      <div class="eyebrow">גלריה</div>
+      <h2 class="section-title">מתוך הסטודיו</h2>
+      <p class="lead center">בחירה מתוך הכלים והעבודות שנוצרים ב־Chenti.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="media tall reveal" data-label="עבודה · images/gallery-1.jpg"><img src="images/gallery-1.jpg" alt="" onerror="this.style.display='none'"></div>
+      <div class="media reveal" data-label="עבודה · images/gallery-2.jpg"><img src="images/gallery-2.jpg" alt="" onerror="this.style.display='none'"></div>
+      <div class="media reveal" data-label="עבודה · images/gallery-3.jpg"><img src="images/gallery-3.jpg" alt="" onerror="this.style.display='none'"></div>
+      <div class="media reveal" data-label="עבודה · images/gallery-4.jpg"><img src="images/gallery-4.jpg" alt="" onerror="this.style.display='none'"></div>
+      <div class="media tall reveal" data-label="עבודה · images/gallery-5.jpg"><img src="images/gallery-5.jpg" alt="" onerror="this.style.display='none'"></div>
+      <div class="media reveal" data-label="עבודה · images/gallery-6.jpg"><img src="images/gallery-6.jpg" alt="" onerror="this.style.display='none'"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testi-band">
+  <div class="wrap">
+    <div class="center" style="max-width:600px">
+      <div class="eyebrow">המלצות</div>
+      <h2 class="section-title">מה אומרים עלינו</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal"><span class="quote">”</span><p>[המלצה לדוגמה] חוויה מרגיעה וכיפית, חן מורה סבלנית ומקצועית. יצאתי עם הכלי הראשון שלי וחיוך גדול.</p><div class="who">— [שם], תל אביב</div></div>
+      <div class="testi reveal"><span class="quote">”</span><p>[המלצה לדוגמה] עשינו אירוע צוות בסטודיו וכולם נהנו. אווירה חמה, מקום מקסים ויחס אישי.</p><div class="who">— [שם], חברת הייטק</div></div>
+      <div class="testi reveal"><span class="quote">”</span><p>[המלצה לדוגמה] נרשמתי לקורס וזו הפכה לפינה השבועית האהובה עליי. ממליצה בחום.</p><div class="who">— [שם], רמת גן</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section id="shop" style="background:#faf3ee">
+  <div class="wrap">
+    <div class="center" style="max-width:600px">
+      <div class="leaf-divider"><svg viewBox="0 0 240 44" aria-hidden="true"><use href="#leafline"/></svg></div>
+      <div class="eyebrow" style="color:var(--coral)">חנות</div>
+      <h2 class="section-title">כלים בעבודת יד</h2>
+      <p class="lead center">כל כלי ייחודי ונוצר ביד. מוסיפים לסל ושולחים הזמנה בוואטסאפ — התשלום בביט והמשלוח בתיאום אישי.</p>
+    </div>
+    <div class="shop-grid">
+      <div class="product reveal">
+        <div class="media" data-label="כוס קרמיקה · images/product-1.jpg"><img src="images/product-1.jpg" alt="כוס קרמיקה ירוקה" onerror="this.style.display='none'"></div>
+        <h3>כוס ״יער״</h3>
+        <p class="desc">כוס סטונוור בעבודת יד עם זיגוג ירוק. [תיאור לדוגמה]</p>
+        <div class="product-foot">
+          <span class="price">₪95</span>
+          <button class="add-btn" onclick="addToCart('כוס יער',95)">הוספה לסל&nbsp;←</button>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="media" data-label="ואזה · images/product-2.jpg"><img src="images/product-2.jpg" alt="ואזה" onerror="this.style.display='none'"></div>
+        <h3>ואזה ״גלים״</h3>
+        <p class="desc">ואזת סטונוור עם מרקם מנוקד וזיגוג ירוק בשפה. [תיאור לדוגמה]</p>
+        <div class="product-foot">
+          <span class="price">₪180</span>
+          <button class="add-btn" onclick="addToCart('ואזה גלים',180)">הוספה לסל&nbsp;←</button>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="media" data-label="קערה · images/product-3.jpg"><img src="images/product-3.jpg" alt="קערה" onerror="this.style.display='none'"></div>
+        <h3>קערת בוקר</h3>
+        <p class="desc">קערה בגוון חמרה טבעי, מושלמת לארוחת בוקר. [תיאור לדוגמה]</p>
+        <div class="product-foot">
+          <span class="price">₪120</span>
+          <button class="add-btn" onclick="addToCart('קערת בוקר',120)">הוספה לסל&nbsp;←</button>
+        </div>
+      </div>
+    </div>
+    <p class="shop-note">בשלב הבא נוכל לחבר תשלום אוטומטי (ביט / אשראי). כרגע ההזמנה עוברת בוואטסאפ — פשוט ובחינם.</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact-band">
+  <div class="wrap">
+    <div class="center" style="max-width:600px">
+      <div class="leaf-divider"><svg viewBox="0 0 240 44" aria-hidden="true"><use href="#leafline"/></svg></div>
+      <div class="eyebrow" style="color:var(--teal)">צרו קשר</div>
+      <h2 class="section-title">בואו לבקר</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-row">
+          <span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><h3>הסטודיו</h3><p>[כתובת לדוגמה] רחוב הקרמיקה 10, [עיר]</p></div>
+        </div>
+        <div class="info-row">
+          <span class="ico"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <div><h3>שעות פעילות</h3><p>א׳–ה׳ 10:00–20:00 · ו׳ 9:00–13:00 · בתיאום מראש</p></div>
+        </div>
+        <div class="info-row">
+          <span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-5A8 8 0 1 1 21 12Z"/></svg></span>
+          <div><h3>וואטסאפ</h3><a href="https://wa.me/972500000000" target="_blank">שלחו הודעה ←</a></div>
+        </div>
+        <div class="info-row">
+          <span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3.5C6 3 6.5 2.5 7 2.5h2.2c.5 0 .9.3 1 .8l.9 3.4c.1.4 0 .8-.3 1.1L9.3 9.4a13 13 0 0 0 5.3 5.3l1.6-1.5c.3-.3.7-.4 1.1-.3l3.4.9c.5.1.8.5.8 1V17c0 .5-.5 1-1 1A15.5 15.5 0 0 1 6 3.5Z"/></svg></span>
+          <div><h3>טלפון</h3><a href="tel:+972500000000">050-0000000</a></div>
+        </div>
+        <div class="socials">
+          <a href="#" target="_blank" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" target="_blank" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24"><path d="M14 8.5h2.5M14 8.5c0-2 1-3 3-3M14 8.5V21M10 12h7"/></svg></a>
+          <a href="https://wa.me/972500000000" target="_blank" aria-label="WhatsApp"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-5A8 8 0 1 1 21 12Z"/></svg></a>
+        </div>
+      </div>
+      <div class="media contact-map" data-label="מפת הסטודיו · Google Maps תוטמע כאן"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="wm">Chenti Ceramics</span>
+        <p>כלי קרמיקה וסדנאות בעבודת יד.</p>
+      </div>
+      <nav class="foot-links">
+        <a href="#about">הסטודיו</a>
+        <a href="#experience">הסדנאות</a>
+        <a href="#gallery">גלריה</a>
+        <a href="#shop">חנות</a>
+        <a href="#contact">צרו קשר</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> Chenti Ceramics · כל הזכויות שמורות</div>
+  </div>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="עגלת קניות">
+  <div class="drawer-head">
+    <h3>העגלה שלי</h3>
+    <button class="drawer-close" onclick="closeCart()" aria-label="סגירה"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="cart-empty">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      העגלה ריקה<br>הוסיפו כלים מהחנות
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <div class="cart-total"><span>סך הכל</span><span class="serif" id="cartTotal">₪0</span></div>
+    <button class="btn btn-primary" onclick="checkout()" id="checkoutBtn" disabled>שליחת הזמנה בוואטסאפ</button>
+    <p class="wa-hint">ההזמנה תיפתח בוואטסאפ · התשלום בביט בתיאום אישי</p>
+  </div>
+</aside>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const hb=document.getElementById('hamburger'), nl=document.getElementById('navLinks');
+  hb.addEventListener('click',()=>nl.classList.toggle('open'));
+  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const WHATSAPP='972500000000'; // ← להחליף למספר של חן
+  let cart=[];
+  function addToCart(name,price){
+    const ex=cart.find(i=>i.name===name);
+    if(ex) ex.qty++; else cart.push({name,price,qty:1});
+    renderCart(); openCart();
+  }
+  function changeQty(name,d){
+    const it=cart.find(i=>i.name===name); if(!it)return;
+    it.qty+=d; if(it.qty<=0) cart=cart.filter(i=>i.name!==name);
+    renderCart();
+  }
+  function removeItem(name){cart=cart.filter(i=>i.name!==name);renderCart();}
+  function renderCart(){
+    const body=document.getElementById('cartBody');
+    const count=cart.reduce((s,i)=>s+i.qty,0);
+    const total=cart.reduce((s,i)=>s+i.qty*i.price,0);
+    const badge=document.getElementById('cartCount');
+    badge.textContent=count; badge.style.display=count?'flex':'none';
+    document.getElementById('cartTotal').textContent='₪'+total;
+    document.getElementById('checkoutBtn').disabled=!count;
+    if(!count){body.innerHTML='<div class="cart-empty"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>העגלה ריקה<br>הוסיפו כלים מהחנות</div>';return;}
+    body.innerHTML=cart.map(i=>`
+      <div class="cart-item">
+        <div class="thumb"></div>
+        <div class="ci-info">
+          <h4>${i.name}</h4>
+          <div class="ci-price">₪${i.price}</div>
+          <div class="qty">
+            <button onclick="changeQty('${i.name}',-1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty('${i.name}',1)">+</button>
+          </div>
+        </div>
+        <button class="ci-remove" onclick="removeItem('${i.name}')">הסרה</button>
+      </div>`).join('');
+  }
+  function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
+  function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+  function checkout(){
+    if(!cart.length)return;
+    let msg='היי! אשמח להזמין מהחנות של Chenti:%0A%0A';
+    cart.forEach(i=>msg+=`• ${i.name} × ${i.qty} — ₪${i.price*i.qty}%0A`);
+    msg+=`%0Aסך הכל: ₪${cart.reduce((s,i)=>s+i.qty*i.price,0)}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,'_blank');
+  }
+
+  // ===== decorative motifs (spiral + ceramics + botanicals) =====
+  const _ns='http://www.w3.org/2000/svg';
+  function spiralD(cx,cy,turns,maxR,steps){let d='';for(let i=0;i<=steps;i++){const t=i/steps,a=t*turns*6.2832,r=t*maxR,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}return d;}
+  document.querySelectorAll('.spiral-path').forEach(p=>p.setAttribute('d',spiralD(50,50,3.4,44,240)));
+  const GLAZE=['#46715a','#3f9690','#c97b5e','#cf9a3f'];
+  const VB={leafSingle:'0 0 44 44',potSmall:'0 0 44 48',dots:'0 0 40 40',sprig:'0 0 110 220'};
+  const POS=[{top:'9%',left:'2%'},{top:'13%',right:'2.5%'},{bottom:'12%',left:'3.5%'},{bottom:'9%',right:'3%'},{top:'44%',left:'1%'},{top:'50%',right:'1.5%'},{top:'7%',left:'33%'},{bottom:'7%',right:'30%'}];
+  function mkDeco(kind,color,size,opts){
+    const svg=document.createElementNS(_ns,'svg');svg.setAttribute('aria-hidden','true');svg.classList.add('deco');
+    if(opts.spin){svg.classList.add('spin');if(opts.rev)svg.classList.add('rev');if(opts.fast)svg.classList.add('fast');}
+    svg.style.color=color;svg.style.width=size+'px';if(opts.op!=null)svg.style.opacity=opts.op;
+    for(const k in opts.pos)svg.style[k]=opts.pos[k];
+    if(kind==='spiral'){svg.setAttribute('viewBox','0 0 100 100');const p=document.createElementNS(_ns,'path');p.setAttribute('d',spiralD(50,50,3.4,44,240));p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linecap','round');svg.appendChild(p);}
+    else{svg.setAttribute('viewBox',VB[kind]);const u=document.createElementNS(_ns,'use');u.setAttribute('href','#'+kind);svg.appendChild(u);}
+    return svg;
+  }
+  const KINDS=['leafSingle','potSmall','dots','sprig','spiral','potSmall'];
+  let ci=0;
+  document.querySelectorAll('section:not(.hero)').forEach((sec,si)=>{
+    const dark=sec.classList.contains('testi-band');
+    const palette=dark?['#e9c893','#a9cfc8','#e3b78c']:GLAZE;
+    const offset=si*3;
+    for(let n=0;n<4;n++){
+      const pos=POS[(offset+n)%POS.length];
+      const kind=KINDS[(offset+n)%KINDS.length];
+      const color=palette[(ci++)%palette.length];
+      const size=kind==='sprig'?(34+(n%2)*10):(kind==='spiral'?(58+(n%3)*16):(30+(n%3)*10));
+      sec.appendChild(mkDeco(kind,color,size,{pos,spin:kind==='spiral',rev:n%2===0,fast:n%3===0,op:dark?0.22:(kind==='spiral'?0.12:0.15)}));
+    }
+  });
+</script>
+</body>
+</html>
