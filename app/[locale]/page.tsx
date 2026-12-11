@@ -17,6 +17,8 @@ import Gallery from "@/components/sections/Gallery";
 import Testimonials from "@/components/sections/Testimonials";
 import Shop from "@/components/sections/Shop";
 import Contact from "@/components/sections/Contact";
+import Marquee from "@/components/ui/Marquee";
+import { t } from "@/lib/i18n";
 import Footer from "@/components/sections/Footer";
 
 export const revalidate = 60;
@@ -33,14 +35,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <BotanicalDefs />
       <Header site={data.site} locale={l} />
       <main>
-        <Hero site={data.site} />
+        <Hero site={data.site} locale={l} />
+        <Marquee items={[...data.workshops.map((w) => w.title), t(l, "marquee.handmade")]} />
         <AboutStudio site={data.site} />
         <AboutChen site={data.site} />
-        <Experience site={data.site} workshops={data.workshops} />
+        <Experience site={data.site} workshops={data.workshops} locale={l} />
         <Dates site={data.site} dates={data.dates} locale={l} />
-        <Gallery site={data.site} gallery={data.gallery} />
-        <Testimonials site={data.site} testimonials={data.testimonials} />
         <Shop site={data.site} products={data.products} locale={l} />
+        <Gallery site={data.site} gallery={data.gallery} locale={l} />
+        <Testimonials site={data.site} testimonials={data.testimonials} locale={l} />
         <Contact site={data.site} locale={l} />
       </main>
       <Footer site={data.site} locale={l} />

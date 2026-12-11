@@ -1,56 +1,43 @@
 "use client";
 import { useEffect, useState } from "react";
 
+/**
+ * Brand loading screen, shown once per browser session.
+ *
+ * Timing is driven by CSS from the very first paint (not by React), so it is
+ * always ~2s regardless of how long hydration takes: the screen is opaque from
+ * frame one (no flash of the page underneath), a progress line fills over 2s,
+ * then it fades away. The inline script in the root layout <head> locks
+ * scrolling during that time and hides the screen pre-paint for visitors who
+ * have already seen it this session. This component only unmounts it after.
+ */
 export default function EntryScreen() {
-  // Start visible so it is part of the very first paint (no flash of the page
-  // behind it). Returning visitors are hidden pre-paint by an inline script in
-  // the layout <head> (.entry-seen), and unmounted here on mount.
-  const [show, setShow] = useState(true);
-  const [hiding, setHiding] = useState(false);
+  const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    if (sessionStorage.getItem("chenti-seen")) {
-      setShow(false);
+    const root = document.documentElement;
+    if (root.classList.contains("entry-seen")) {
+      setGone(true);
       return;
     }
-    const t1 = setTimeout(() => setHiding(true), 3200);
-    const t2 = setTimeout(() => {
-      setShow(false);
-      sessionStorage.setItem("chenti-seen", "1");
-    }, 4000);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    // Matches the CSS: 2s hold + .7s fade-out.
+    const t = setTimeout(() => setGone(true), 2800);
+    return () => clearTimeout(t);
   }, []);
 
-  const dismiss = () => {
-    if (hiding) return;
-    setHiding(true);
-    setTimeout(() => {
-      setShow(false);
-      sessionStorage.setItem("chenti-seen", "1");
-    }, 800);
-  };
-
-  if (!show) return null;
+  if (gone) return null;
 
   return (
-    <div
-      className={`entry-screen${hiding ? " entry-hide" : ""}`}
-      onClick={dismiss}
-      role="presentation"
-    >
+    <div className="entry-screen" aria-hidden="true">
       <div className="entry-bg" />
       <div className="entry-overlay" />
 
       <div className="entry-inner">
-        <p className="entry-name">Chenti</p>
-        <p className="entry-ceramics">Ceramics Studio</p>
-        <div className="entry-line" />
+        <span className="entry-mark" role="img" aria-label="Chenti Ceramics" />
+        <div className="entry-progress">
+          <span />
+        </div>
         <p className="entry-heb">כלי קרמיקה בעבודת יד</p>
-      </div>
-
-      <div className="entry-cta">
-        <span className="entry-cta-text">לחצי להמשך</span>
-        <div className="entry-pulse" />
       </div>
     </div>
   );

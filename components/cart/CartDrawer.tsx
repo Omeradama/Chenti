@@ -41,9 +41,9 @@ export default function CartDrawer({ locale }: { locale: Locale }) {
                   <h4>{i.name}</h4>
                   <div className="ci-price">₪{i.price}</div>
                   <div className="qty">
-                    <button onClick={() => changeQty(i.id, -1)} aria-label="-">−</button>
+                    <button onClick={() => changeQty(i.id, -1)} aria-label={t(locale, "cart.less")}>−</button>
                     <span>{i.qty}</span>
-                    <button onClick={() => changeQty(i.id, 1)} aria-label="+">+</button>
+                    <button onClick={() => changeQty(i.id, 1)} aria-label={t(locale, "cart.more")}>+</button>
                   </div>
                 </div>
                 <button className="ci-remove" onClick={() => remove(i.id)}>

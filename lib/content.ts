@@ -16,7 +16,10 @@ import type {
 type LocaleField = { he?: string; en?: string } | undefined;
 const loc = (f: LocaleField, l: Locale): string => (f ? (l === "en" ? f.en || f.he || "" : f.he || "") : "");
 const img = (image: unknown, width = 1600): string | null => {
-  if (!image) return null;
+  // Skip images whose upload never finished in the Studio (no asset yet):
+  // they would otherwise render as a blank frame.
+  const ref = (image as { asset?: { _ref?: string } } | null)?.asset?._ref;
+  if (!image || !ref) return null;
   try {
     return urlForImage(image as never).width(width).auto("format").url();
   } catch {
@@ -98,7 +101,7 @@ export async function getPageData(locale: Locale): Promise<PageData> {
           },
         },
         contact: {
-          whatsapp: (s.whatsapp as string) || defaults.site.contact.whatsapp,
+          whatsapp: toWhatsApp((s.whatsapp as string) || defaults.site.contact.whatsapp),
           phoneDisplay: (s.phoneDisplay as string) || defaults.site.contact.phoneDisplay,
           email: (s.email as string) || defaults.site.contact.email,
           address: loc(s.address as LocaleField, locale) || defaults.site.contact.address,
@@ -158,11 +161,30 @@ export async function getPageData(locale: Locale): Promise<PageData> {
   return {
     site,
     workshops: workshops.length ? workshops : defaults.workshops,
-    dates: dates.length ? dates : defaults.dates,
+    // Real dates only: never fall back to the sample dates, and hide past ones.
+    dates: upcoming(dates),
     gallery: gallery.length ? gallery : defaults.gallery,
     products: products.length ? products : defaults.products,
     testimonials: testimonials.length ? testimonials : defaults.testimonials,
   };
+}
+
+/**
+ * wa.me needs the full international number, digits only ("972543100642").
+ * The Studio field is often filled in local form ("054-3100642").
+ */
+export function toWhatsApp(raw: string): string {
+  let d = (raw || "").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("0")) d = "972" + d.slice(1);
+  return d;
+}
+
+/** Keep dates from today onwards (dates without a day are kept). */
+function upcoming(list: WorkshopDateItem[]): WorkshopDateItem[] {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return list.filter((d) => !d.dateISO || new Date(d.dateISO) >= today);
 }
 
 function arr(v: unknown): Record<string, unknown>[] {

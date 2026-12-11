@@ -39,12 +39,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="he" dir="rtl" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${display.variable}`}>
       <head>
-        {/* Runs before first paint: returning visitors never see the entry
-            screen (the React component renders it, this hides it instantly). */}
+        <link rel="preload" as="image" href="/images/ceramics-entry.jpg" fetchPriority="high" />
+        {/* Runs before first paint. Returning visitors (this session) never see
+            the entry screen. First-time visitors get it for 2s with scrolling
+            locked; then it fades and the page reveals. Timing lives here and
+            in CSS so it starts at first paint, independent of hydration. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(sessionStorage.getItem('chenti-seen'))document.documentElement.classList.add('entry-seen')}catch(e){}",
+              "(function(){var d=document.documentElement;try{if(sessionStorage.getItem('chenti-seen')){d.classList.add('entry-seen');return}}catch(e){}d.classList.add('entry-active');setTimeout(function(){d.classList.remove('entry-active');try{sessionStorage.setItem('chenti-seen','1')}catch(e){}},2000)})()",
           }}
         />
       </head>
